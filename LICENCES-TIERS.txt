@@ -1,0 +1,2 @@
+Modèles 3D de certains composants (dossier m3d) : dérivés de Adafruit CAD Parts, https://github.com/adafruit/Adafruit_CAD_Parts
+
