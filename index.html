@@ -317,7 +317,7 @@ if(refracte){const ro=new ResizeObserver(es=>es.forEach(e=>lentille(e.target,'v'
 /* Carrousel : une seule feuille active, son modèle 3D n'est chargé qu'à ce moment-là */
 {const piste=$('.piste'),plans=$$('.plan'),po=$$('#pouces button'),sec=$('#plans');let k=0,vu=false;
 const M={
- installation:{lacet:.62,tangage:.22,zoom:1.16,large:.95,recul:2.4,reperes:[{n:1,p:[2150,2660,900]},{n:2,p:[626,1150,640]},{n:3,p:[1886,1555,650]},{n:4,p:[1565,234,508]},{n:5,p:[360,430,925]}]},
+ installation:{lacet:.62,tangage:.22,zoom:.98,large:.95,recul:2.4,reperes:[{n:1,p:[2150,2660,900]},{n:2,p:[626,1150,640]},{n:3,p:[1886,1555,650]},{n:4,p:[1565,234,508],az:1.57},{n:5,p:[360,430,925]}]},
  tour:{lacet:.6,tangage:.22,zoom:1.12,large:.5,leve:190,recul:2.4,reperes:[{n:1,p:[801.8,1352,1391],g:'b'},{n:2,p:[801.8,900,1462]}]},
  pelican:{lacet:.62,tangage:.62,zoom:1.02,large:1.16,pivot:[0,8,-91.5],angle:1.95,haut:.36,recul:2.4,vitesse:.16,eclate:[[0,-45,0],[0,48,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,-10,-55],[0,-10,-55],[0,222,0],[0,-45,28],[0,-45,28],[0,-45,60],[0,222,30],[0,222,30],[0,197,62],[0,197,62],[0,168,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,92,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0],[0,122,0]],centre:-88,eclateRecul:.41,reperes:[{n:1,p:[20,32,-10],i:15},{n:2,p:[76,6,94],i:22},{n:3,p:[0,-64,90],i:18},{n:4,p:[113,10,20],i:23},{n:5,p:[-40,-30,2],i:2},{n:6,p:[68,-36,-26],i:5},{n:7,p:[-20,-47,56],i:1},{n:8,p:[0,-38,-50],i:24},{n:9,p:[26,-39,33],i:43},{n:10,p:[26,18,-15],i:57},{n:1,p:[20,32,-10],g:'c'},{n:2,p:[76,6,94],g:'c',si:0},{n:3,p:[0,-64,90],si:0},{n:4,p:[113,10,20],g:'c',si:1},{n:5,p:[-40,-18,2],si:1},{n:6,p:[68,-27,-26],si:1},{n:7,p:[-20,-47,56],si:1},{n:8,p:[0,-38,-50],si:1},{n:9,p:[26,-39,33],si:1},{n:10,p:[26,16,-15],g:'c',si:1}]},
  couvercle:{lacet:.5,tangage:.75,zoom:1.04,large:1.1,leve:46,reperes:[{n:1,p:[759.8,856,1234],g:'b'},{n:2,p:[759.8,838,1186]},{n:3,p:[759.8,826,1308]}]},
@@ -325,7 +325,7 @@ const M={
 const V={},att3={};
 const script=u=>att3[u]||(att3[u]=new Promise((ok,non)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=non;document.head.append(e)}));
 async function vit(){const h=plans[k].querySelector('.scene3d[data-m]');for(const n in V)if(!vu||V[n].h!==h)V[n].v.arrete();if(!vu||!h)return;const n=h.dataset.m,quoi=k;
- try{await Promise.all([script('m3d/vue3d-3.js'),script(`m3d/${({pelican:'pelican-3',tour:'tour-2'})[n]||n}.js`)])}catch{return}if(quoi!==k||!vu)return;
+ try{await Promise.all([script('m3d/vue3d-4.js'),script(`m3d/${({pelican:'pelican-3',tour:'tour-2',installation:'installation-2'})[n]||n}.js`)])}catch{return}if(quoi!==k||!vu)return;
  if(!V[n]){const v=window.Vue3D(h,window.M3D[n],M[n]);if(!v)return;V[n]={v,h}}V[n].v.active()}
 window.__v=V;
 /* Carrousel sans fin : chaque feuille est placée selon son écart, en feuilles, avec la position courante */
